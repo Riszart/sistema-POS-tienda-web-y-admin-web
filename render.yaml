@@ -1,0 +1,72 @@
+services:
+  # 1. Backend API Laravel 13 (Docker sobre Render Web Service)
+  - type: web
+    name: zedgina-api
+    runtime: docker
+    rootDir: 1_backend-api
+    dockerfilePath: ./Dockerfile
+    plan: free
+    healthCheckPath: /up
+    envVars:
+      - key: APP_NAME
+        value: "ZED-GINA SmartPOS API"
+      - key: APP_ENV
+        value: production
+      - key: APP_DEBUG
+        value: "false"
+      - key: APP_KEY
+        generateValue: true
+      - key: APP_URL
+        value: https://zedgina-api.onrender.com
+      - key: FORCE_HTTPS
+        value: "true"
+      - key: APP_TIMEZONE
+        value: America/Lima
+      - key: LOG_CHANNEL
+        value: stderr
+      - key: DB_CONNECTION
+        value: mysql
+      - key: DB_HOST
+        sync: false
+      - key: DB_PORT
+        value: "25060"
+      - key: DB_DATABASE
+        value: defaultdb
+      - key: DB_USERNAME
+        sync: false
+      - key: DB_PASSWORD
+        sync: false
+      - key: DB_SSL_MODE
+        value: REQUIRED
+      - key: DB_SSL_CA_CONTENT
+        sync: false
+      - key: SESSION_SECURE_COOKIE
+        value: "true"
+      - key: FRONTEND_WEB_URL
+        sync: false
+      - key: FRONTEND_POS_URL
+        sync: false
+      - key: CORS_ALLOWED_ORIGINS
+        sync: false
+
+  # 2. Panel Administrativo y Caja POS (Render Static Site — Gratis y sin Cold Start)
+  - type: web
+    name: zedgina-admin-pos
+    runtime: static
+    rootDir: 2_frontend-admin-pos
+    buildCommand: npm install && npm run build
+    staticPublishPath: dist
+    envVars:
+      - key: VITE_API_URL
+        value: https://zedgina-api.onrender.com/api/v1
+    headers:
+      - path: /sw.js
+        name: Cache-Control
+        value: no-cache, no-store, must-revalidate
+      - path: /.well-known/assetlinks.json
+        name: Content-Type
+        value: application/json
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html

@@ -1,0 +1,32 @@
+# Dependencias y compilados
+node_modules/
+vendor/
+dist/
+build/
+.vite/
+
+# Archivos de entorno y claves privadas (NUNCA subir a Git)
+.env
+.env.local
+.env.production
+*.keystore
+*.jks
+
+# Archivos generados en ejecución local (mantener carpetas con .gitkeep)
+1_backend-api/storage/logs/*.log
+1_backend-api/storage/framework/cache/data/*
+1_backend-api/storage/framework/sessions/*
+1_backend-api/storage/framework/views/*
+1_backend-api/storage/app/z3dgina_config.json
+1_backend-api/public/uploads/productos/*
+1_backend-api/public/uploads/banners/*
+4_base-de-datos/04_backups_diarios/*
+
+# Archivos de sistema operativo e IDE
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Conservar estructura de carpetas vacías
+!.gitkeep
